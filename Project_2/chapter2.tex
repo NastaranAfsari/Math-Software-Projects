@@ -1,0 +1,135 @@
+\chapter{مدل سیستم‌های SVD‌}
+\label{chap:2}
+\section{مدل سیستم}
+\label{sec:2.1}
+در این بخش از یک مدل استاندارد برای شبیه‌سازی سیستم‌های \lr{DS-CDMA} غیر هم‌زمان استفاده می‌شود که $K$ کاربر در یک کانال چندمسیره با $L$ مسیر انتشار در آن فرض شده‌اند. این مدل که قابلیت استفاده در کانال‌های \lr{Fading} را نیز دارد در حالت خاص می‌تواند برای سیستم‌های هم‌زمان و نیز کانال \lr{AWGN} نیز به کار رود. \cite{ref11}
+
+رشته بیت کاربر $k$ ام ابتدا با مدولاسیون \lr{BPSK} مدوله شده و سپس توسط مولد باینری شبه‌نویز، با معادله \eqref{eq:sk} گسترده می‌شود که $G$ تعداد چیپ در هر سمبل یا همان بهره پردازش، $s_k(j) \in \{-1,1\}$ نماینده چیپ $j$ از کاربر $k$ ام، $p(t)$ معادله شکل موج چیپ، $T_c$ دوره چیپ و $t$ اندیس پیوسته زمان می‌باشد.
+\begin{equation}\label{eq:sk}
+	s_k(t) = \sum_{j=0}^{G-1} s_k(j) p(t - jT_c).
+\end{equation}
+
+با فرض اینکه طول رشته \lr{PN} برابر با دوره یک سمبل باشد، سیگنال مختلط دریافتی در گیرنده را می‌توان به صورت معادله \eqref{eq:rt} نمایش داد:
+\begin{equation}\label{eq:rt}
+	r(t) = \sum_{n=0}^{N_b-1} \sum_{k=1}^{K} A_k b_k^{(n)} s_k(t - nT) * c_k(t) + n(t),
+\end{equation}
+که $N_b$ تعداد سمبل‌های دریافتی در گیرنده، $K$ تعداد کاربران، $A_k$ دامنه دریافتی کاربر $k$ ام، $b_k^{(n)}$ سمبل $n$ ام دریافتی در گیرنده، $s_k(t)$ سیگنال حقیقی امضای کاربر\footnote{Signature Signal} $k$ ام با انرژی واحد در یک دوره سمبل، $T$ دوره سمبل، $n(t)$ نویز جمع‌شونده گوسی با میانگین صفر و واریانس $\sigma^2$، و $*$ نماینده عملیات کانولوشن است.
+\begin{equation}\label{eq:ckt}
+	c_k(t) = \sum_{l=0}^{L_k-1} c_{k,l}^{(n)} \delta(t - \tau_{k,l}).
+\end{equation}
+
+در رابطه \eqref{eq:ckt}، $c_k(t)$ پاسخ ضربه کانال مربوط به کاربر $k$ ام می‌باشد، $L_k$ تعداد کل مسیرهای انتشار برای کاربر $k$ ام (برای سادگی برای همه کاربران آن را برابر با $L$ قرار می‌دهیم)، $c_{k,l}^{(n)}$ بهره مختلط مسیر $l$ ام از کاربر $k$ ام در $n$ امین دوره سمبل ارسالی، $\tau_{k,l}$ تاخیر انتشار و $\delta(t)$ تابع ضربه واحد می‌باشد که با جایگذاری این مقادیر، سیگنال دریافتی به صورت معادله \eqref{eq:rt_new} در می‌آید:
+
+\begin{equation}\label{eq:rt_new}
+	r(t) = \sum_{n=0}^{N_b-1} \sum_{k=1}^{K} \sum_{l=0}^{L-1} A_k b_k^{(n)} c_{k,l}^{(n)} s_k(t - nT - d_k - \tau_{k,l}) + n(t).
+\end{equation}
+
+که $d_k$ تاخیر نسبی کاربر $k$ ام می‌باشد. سیگنال دریافتی پس از عبور از فیلتر ضد لغزش\footnote{Anti-aliasing} و نمونه‌برداری با دوره $T_s$، برای تعداد $N_b$ سمبل دریافتی به صورت گسسته قابل نمایش است.
+
+\begin{equation}\label{eq:r_vector}
+	\mathbf{r} = \mathbf{S}\mathbf{C}\mathbf{A}\mathbf{b} + \mathbf{n} \in \mathbb{C}^{(SGN_b + N_{del} + \tau_{del}) \times 1}
+\end{equation}
+
+در رابطه \eqref{eq:r_vector}، $N_{del} = \max_k N_k$ (با فرض این که تاخیر نسبی هر کاربر به صورت $d_k = N_k T_s$ باشد)، $\tau_{del} = \max_{k,l} \tau_{(k,l)}$ و متغیر عددی $S$ تعداد نمونه در هر چیپ است. $S$ ماتریس امضای همه کاربران، $C$ ماتریس ضرایب کانال، $A$ ماتریس دامنه دریافتی کاربران مختلف و $b$ بردار شامل کل سمبل‌های ارسالی از همه کاربران می‌باشد. بدون کاسته شدن از کلیت مدل‌سازی، می‌توان تعداد کل مسیرهای انتشار برای کاربران مختلف را یکسان در نظر گرفت. یعنی حال می‌توان به شرح روش محاسبه ماتریس‌های فوق‌الذکر پرداخت. ماتریس $S$ را می‌توان بر حسب سمبل‌های مختلف به صورت \eqref{eq:S_matrix} نوشت:
+
+\begin{equation}\label{eq:S_matrix}
+	\mathbf{S} = [\mathbf{S}^{(0)}, \mathbf{S}^{(1)}, \dots, \mathbf{S}^{(N_b-1)}] \in \mathbb{R}^{(SGN_b + N_{del} + \tau_{del}) \times KLN_b}
+\end{equation}
+
+که ماتریس امضای مربوط به هر سمبل، قابل تجزیه به ماتریس امضای کاربران مختلف است:
+
+\begin{equation}\label{eq:S_n_matrix}
+	\mathbf{S}^{(n)} = [\mathbf{S}_1^{(n)}, \mathbf{S}_2^{(n)}, \dots, \mathbf{S}_K^{(n)}] \in \mathbb{R}^{(SGN_b + N_{del} + \tau_{del}) \times KL}
+\end{equation}
+
+هر یک از ماتریس‌های \eqref{eq:S_n_matrix} به صورت \eqref{eq:S_k_n_matrix} بر حسب میزان تاخیر کاربران مختلف و نیز سیگنال امضای هر کاربر، قابل نوشتن است:
+
+\begin{equation}\label{eq:S_k_n_matrix}
+	\mathbf{S}_k^{(n)} = \left[ \mathbf{0}_{(nSG+N_k) \times L}^T, \mathbf{S}_k^T, \mathbf{0}_{((N_b-n-1)SG+N_{del}-N_k) \times L}^T \right]^T
+\end{equation}
+
+که ماتریس میانی $\mathbf{s}_k$ از روابط \eqref{eq:9} و \eqref{eq:10}، از سیگنال امضای خالص هر کاربر قابل محاسبه است:
+\begin{equation}\label{eq:9}
+	\mathbf{s}_k = [\mathbf{s}_k^1, \dots, \mathbf{s}_k^L] \in \mathbb{R}^{(SG+\tau_{\mathrm{del}}) \times L}
+\end{equation}
+
+\begin{equation}\label{eq:10}
+	\mathbf{s}_k^l = 
+	\begin{cases}
+		\big[ [\mathbf{s}_k(T_s), \dots, \mathbf{s}_k(SGT_s)]^T ; \mathbf{0}_{\tau_{\mathrm{del}} \times 1}^T \big]^T, & l = 0 \\
+		\big[ \mathbf{0}_{\tau_{k,l} \times 1}^T, [\mathbf{s}_k(T_s), \dots, \mathbf{s}_k(SGT_s)]^T, \dots, \mathbf{0}_{(\tau_{\mathrm{del}}-\tau_{k,l}) \times 1}^T \big]^T, & l \neq 0, L-1 \\
+		\big[ \mathbf{0}_{\tau_{\mathrm{del}} \times 1}^T, [\mathbf{s}_k(T_s), \dots, \mathbf{s}_k(SGT_s)]^T \big]^T, & l = L-1
+	\end{cases}
+\end{equation}
+
+نکته قابل ذکر آن که در محاسبه ماتریس امضا، تعداد کل مسیرهای انتشار برای کاربران مختلف ثابت و برابر $L$ قرار داده شده و مقادیر تاخیر، $l = 0, 1, \dots, L-1$ و $\tau_{k,l} = lT_c$ فرض شده است.
+ماتریس ضرایب کانال نیز به صورت \eqref{eq:11} نوشته می‌شود:
+\begin{equation}\label{eq:11}
+	\mathbf{C} = \operatorname{diag}[\mathbf{C}^{(0)}, \dots, \mathbf{C}^{(N_b-1)}] \in \mathbb{C}^{KLN_b \times KN_b}
+\end{equation}
+
+که هر یک از زیرماتریس‌های ضرایب کانال، به صورت \eqref{eq:12} نوشته می‌شوند:
+\begin{equation}\label{eq:12}
+	\mathbf{C}^{(n)} = \operatorname{diag}[\mathbf{c}_1^{(n)}, \dots, \mathbf{c}_K^{(n)}] \in \mathbb{C}^{KL \times K}
+\end{equation}
+
+
+در ادامه، به منظور استخراج اطلاعات و تجزیه مقادیر منفرد، نیازمند محاسبه ماتریس کوواریانس سیگنال دریافتی هستیم. بسط این معادله که از امید ریاضی سیگنال به دست می‌آید، در رابطه \eqref{eq:covariance_align} نشان داده شده است:
+
+\begin{align}\label{eq:covariance_align}
+	\mathbf{R}_{\mathbf{y}} &= \mathbb{E} \left[ \mathbf{y}(i) \mathbf{y}^H(i) \right] \nonumber \\
+	&= \mathbb{E} \left[ \big( \mathbf{S} \mathbf{C} \mathbf{b}(i) + \mathbf{n}(i) \big) \big( \mathbf{S} \mathbf{C} \mathbf{b}(i) + \mathbf{n}(i) \big)^H \right] \nonumber \\
+	&= \mathbf{S} \mathbf{C} \, \mathbb{E} \left[ \mathbf{b}(i) \mathbf{b}^H(i) \right] \mathbf{C}^H \mathbf{S}^H + \mathbb{E} \left[ \mathbf{n}(i) \mathbf{n}^H(i) \right] \nonumber \\
+	&= \sigma_b^2 \mathbf{S} \mathbf{C} \mathbf{C}^H \mathbf{S}^H + \sigma_n^2 \mathbf{I}
+\end{align}
+
+در این بخش، الگوریتم اقلیدس\footnote{Euclidean Algorithm} را برای یافتن بزرگترین مقسوم‌علیه مشترک\footnote{Greatest Common Divisor (GCD)} دو عدد بررسی می‌کنیم. همان‌طور که در الگوریتم \ref{alg:euclid} مشاهده می‌شود، این روش مبتنی بر تقسیم‌های متوالی است. 
+
+\begin{algorithm}[H]
+	\caption{الگوریتم اقلیدس برای یافتن بزرگترین مقسوم‌علیه مشترک}
+	\label{alg:euclid}
+	\begin{algorithmic}[1]
+		\REQUIRE دو عدد صحیح و مثبت $a$ و $b$
+		\ENSURE بزرگترین مقسوم‌علیه مشترک $a$ و $b$
+		\STATE $r \gets a \bmod b$
+		\WHILE{$r \neq 0$}
+		\STATE $a \gets b$
+		\STATE $b \gets r$
+		\STATE $r \gets a \bmod b$
+		\ENDWHILE
+		\RETURN $b$
+	\end{algorithmic}
+\end{algorithm}
+
+فرض کنید $a$ و $b$ دو عدد صحیح مثبت باشند. هدف ما یافتن بزرگترین عددی است که هر دو عدد $a$ و $b$ بر آن بخش‌پذیر باشند. در هر مرحله، باقیمانده تقسیم $a$ بر $b$ که آن را با $r$ نشان می‌دهیم، محاسبه می‌شود. تا زمانی که $r \neq 0$ باشد، مقدار $b$ جایگزین $a$ شده و مقدار $r$ جایگزین $b$ می‌شود و باقیمانده جدید مجدداً محاسبه می‌گردد. در نهایت، زمانی که باقیمانده برابر با صفر شود، مقدار نهایی $b$ به عنوان خروجی الگوریتم برگردانده می‌شود.
+
+\begin{flowchart}[htbp]
+	\centering
+	\begin{tikzpicture}[node distance=2cm]
+		
+		% تعریف گره‌ها با اصلاح جهت متن فارسی
+		\node (start) [startstop] {شروع};
+		\node (input) [io, below of=start] {\rl{دریافت اعداد $A$ و $B$}};
+		\node (dec) [decision, below of=input, yshift=-1cm] {\rl{آیا $B = 0$؟}};
+		\node (output) [io, right of=dec, xshift=3.5cm] {\rl{چاپ $A$ به عنوان ب.م.م}};
+		\node (proc1) [process, below of=dec, yshift=-1.5cm] {$R \gets A \pmod B$};
+		\node (proc2) [process, below of=proc1] {$A \gets B$};
+		\node (proc3) [process, below of=proc2] {$B \gets R$};
+		\node (stop) [startstop, below of=output, yshift=-4.5cm] {پایان};
+		
+		% رسم فلش‌ها
+		\draw [arrow] (start) -- (input);
+		\draw [arrow] (input) -- (dec);
+		\draw [arrow] (dec) -- node[anchor=south] {بله} (output);
+		\draw [arrow] (dec) -- node[anchor=east] {خیر} (proc1);
+		\draw [arrow] (output) -- (stop);
+		\draw [arrow] (proc1) -- (proc2);
+		\draw [arrow] (proc2) -- (proc3);
+		
+		% فلش بازگشتی به حلقه
+		\draw [arrow] (proc3.west) -- ++(-1.5,0) |- (dec.west);
+		
+	\end{tikzpicture}
+	\caption{فلوچارت الگوریتم اقلیدس برای محاسبه بزرگترین مقسوم‌علیه مشترک}
+	\label{fig:euclid_flowchart}
+\end{flowchart}

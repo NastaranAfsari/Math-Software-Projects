@@ -1,0 +1,55 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: AUTthesis.aux
+A level-1 auxiliary file: chapter1.aux
+A level-1 auxiliary file: chapter2.aux
+A level-1 auxiliary file: chapter3.aux
+A level-1 auxiliary file: chapter4.aux
+A level-1 auxiliary file: chapter5.aux
+The style file: unsrt-fa.bst
+Database file #1: references.bib
+-- unsrt-fa.bst version 0.9 (2015/05/09) 
+-- This is a BibTeX style for XePersian: http://www.parsilatex.com
+
+Done.
+You've used 14 entries,
+            2198 wiz_defined-function locations,
+            670 strings with 6833 characters,
+and the built_in function-call counts, 3786 in all, are:
+= -- 348
+> -- 92
+< -- 3
++ -- 37
+- -- 23
+* -- 284
+:= -- 523
+add.period$ -- 42
+call.type$ -- 14
+change.case$ -- 13
+chr.to.int$ -- 0
+cite$ -- 14
+duplicate$ -- 149
+empty$ -- 368
+format.name$ -- 23
+if$ -- 874
+int.to.chr$ -- 0
+int.to.str$ -- 14
+missing$ -- 58
+newline$ -- 132
+num.names$ -- 14
+pop$ -- 29
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 73
+stack$ -- 0
+substring$ -- 360
+swap$ -- 33
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 4
+type$ -- 0
+warning$ -- 0
+while$ -- 41
+width$ -- 16
+write$ -- 201

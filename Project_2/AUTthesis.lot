@@ -1,0 +1,10 @@
+\hspace *{.5cm}جدول\hfill صفحه \par 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5-1}{\ignorespaces ماتریس مقدار همبستگی برای مولد آشوبی اولیه با $G = 7$ و $K = 4$، گام کاربر در مولد آشوبی $0.06$ و نقطه شروع $1$، با مقدار اولیه $-0.2$ و مقدار جمع نهایی $1.79$.}}{17}{table.caption.5}%
+\contentsline {table}{\numberline {5-2}{\ignorespaces ماتریس مقدار همبستگی بهینه برای مولد آشوبی با $G = 7$ و $K = 4$، گام کاربر در مولد آشوبی $0.07$ و نقطه شروع $63$، با مقدار اولیه $0.07$ و مقدار جمع نهایی $0.41$.}}{17}{table.caption.6}%
+\addvspace {10\p@ }
+\contentsfinish 

@@ -1,0 +1,22 @@
+\par عنوان\hfill صفحه \par 
+\edef \SavedTocDepth {\the \value {tocdepth}}
+\setcounter {tocdepth}{-10}
+\contentsline {chapter}{فهرست تصاویر}{ب}{section*.1}%
+\contentsline {chapter}{فهرست جداول}{ج}{section*.2}%
+\setcounter {tocdepth}{\SavedTocDepth }
+\contentsline {chapter}{\numberline {1}مقدمه}{1}{chapter.1}%
+\contentsline {chapter}{\numberline {2}مدل سیستم‌های SVD‌}{3}{chapter.2}%
+\contentsline {section}{\numberline {2-1}مدل سیستم}{4}{section.2.1}%
+\contentsline {chapter}{\numberline {3}طراحی مولد شبه‌نویز آشوبی}{9}{chapter.3}%
+\contentsline {section}{\numberline {3-1}انواع مولدهای آشوبی}{10}{section.3.1}%
+\contentsline {section}{\numberline {3-2}طراحی بهینه مولد آشوبی با الگوریتم ژنتیک}{10}{section.3.2}%
+\contentsline {chapter}{\numberline {4}تشخیص چندکاربره وفقی مبتنی بر SVD}{12}{chapter.4}%
+\contentsline {section}{\numberline {4-1}روش‌های متداول تشخیص چندکاربره}{13}{section.4.1}%
+\contentsline {section}{\numberline {4-2}مفروضات پیاده‌سازی}{13}{section.4.2}%
+\contentsline {chapter}{\numberline {5}نتایج شبیه‌سازی}{15}{chapter.5}%
+\contentsline {section}{\numberline {5-1}بهینه‌سازی مولد شبه نویز آشوبی}{16}{section.5.1}%
+\contentsline {chapter}{\numberline {6}جمع‌بندی و نتیجه‌گیری}{19}{chapter.6}%
+\contentsline {section}{\numberline {6-1}جمع‌بندی و نتیجه‌گیری}{20}{section.6.1}%
+\contentsline {section}{\numberline {6-2}ارتباط بین فصل‌ها و زیربخش‌ها}{20}{section.6.2}%
+\contentsline {chapter}{منابع و مراجع}{22}{chapter*.7}%
+\contentsfinish 

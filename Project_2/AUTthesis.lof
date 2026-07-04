@@ -1,0 +1,10 @@
+\hspace *{.5cm}شکل\hfill صفحه \par 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4-1}{\ignorespaces نمودار مقادیر حقیقی و باینری مولدهای شبه‌نویز تولیدی با نگاشت آشوبی}}{14}{figure.caption.3}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5-1}{\ignorespaces نمودار مقایسه مقادیر \lr {BER} بر حسب \lr {Eb/N0} برای گیرنده \lr {MRC/RAKE} در کانال‌های مختلف (تعداد کاربران $4$، گین پردازش $7$ و کاربران هم‌زمان فرض شده‌اند)}}{16}{figure.caption.4}%
+\addvspace {10\p@ }
+\contentsfinish 

@@ -1,0 +1,66 @@
+\chapter{جمع‌بندی و نتیجه‌گیری}
+\label{chap:6}
+\section{جمع‌بندی و نتیجه‌گیری}
+\label{sec:6.1}
+در این مقاله ابتدا با برشمردن مدل شبیه‌سازی صورت گرفته برای یک سیستم چندکاربره در کانال چندمسیره، به برخی ویژگی‌های مولدهای آشوبی و کاربرد آن‌ها در مخابرات طیف گسترده اشاره شد. با توجه به معایب عملکردی مولدهای آشوبی معمول، الگوریتمی مبتنی بر الگوریتم ژنتیک برای بهینه‌سازی ساختار دنباله آشوبی و به تبع آن بهبود عملکرد سیستم مخابراتی چندکاربره معرفی گردید که می‌تواند سبب کاهش نرخ خطا نسبت به مولدهای معمول آشوبی و حتی برخی از مولدهای شبه‌نویز متداول چون رشته‌های حداکثر طول گردد.
+
+در ادامه به منظور کاهش اثر تداخل کاربران و در نتیجه افزایش ظرفیت سیستم، یک طراحی وفقی بر مبنای الگوریتم حداقل میانگین مربعات\footnote{\lr{Least Mean Squares (LMS)}} برای انجام عملیات تشخیص چندکاربره در گیرنده معرفی گردید که بدون نیاز به تخمین ابعاد زیرفضا، عملکرد بسیار قابل قبولی در کانال‌های چندمسیره از خود نشان می‌دهد. در انتها نیز تأثیر غیرایده‌آل بودن کانال معکوس فرض شده، بررسی شده و ثابت شد اگر سیگنال به نویز این کانال از حد قابل قبولی -حدود $15$ دسی‌بل- بیشتر باشد، باز هم برتری عملکردی طراحی صورت گرفته بر گیرنده‌های ریک\footnote{\lr{RAKE}} متداول قابل توجه خواهد بود.
+\section{ارتباط بین فصل‌ها و زیربخش‌ها}
+\label{sec:6.2}
+در این بخش گراف ارتباطی بین فصل‌های مختلف و زیربخش‌های پروژه آورده شده است. با کلیک بر روی هر گره، به بخش مربوطه منتقل خواهید شد.
+
+\begin{center}
+	\begin{tikzpicture}[
+		node distance=1.2cm and 2.5cm,
+		chapnode/.style={draw=blue!80, fill=blue!10, thick, rounded corners, inner sep=6pt, font=\bfseries\small, minimum height=1cm},
+		secnode/.style={draw=cyan!70, fill=cyan!5, thick, rounded corners, inner sep=6pt, font=\small, minimum height=0.8cm},
+		arrow/.style={-Stealth, thick, gray!80}
+		]
+		
+		% ریشه
+		\node[draw=purple!80, fill=purple!10, thick, rounded corners, inner sep=6pt, font=\bfseries, minimum height=1cm] (root) {\parbox{4cm}{\centering \rl{پروژه}}};
+		
+		% فصل‌ها
+		\node[chapnode, left=2.5cm of root] (c3) {\parbox{3.5cm}{\centering \rl{\hyperref[chap:3]{فصل ۳}}}};
+		\node[chapnode, above=1.5cm of c3] (c2) {\parbox{3.5cm}{\centering \rl{\hyperref[chap:2]{فصل ۲}}}};
+		\node[chapnode, above=1.5cm of c2] (c1) {\parbox{3.5cm}{\centering \rl{\hyperref[chap:1]{فصل ۱}}}};
+		\node[chapnode, below=1.5cm of c3] (c4) {\parbox{3.5cm}{\centering \rl{\hyperref[chap:4]{فصل ۴}}}};
+		\node[chapnode, below=1.5cm of c4] (c5) {\parbox{3.5cm}{\centering \rl{\hyperref[chap:5]{فصل ۵}}}};
+		\node[chapnode, below=1.5cm of c5] (c6) {\parbox{3.5cm}{\centering \rl{\hyperref[chap:6]{فصل ۶}}}};
+		
+		% رسم فلش‌های ریشه به فصل‌ها
+		\draw[arrow] (root) |- (c1);
+		\draw[arrow] (root) |- (c2);
+		\draw[arrow] (root) -- (c3);
+		\draw[arrow] (root) |- (c4);
+		\draw[arrow] (root) |- (c5);
+		\draw[arrow] (root) |- (c6);
+		
+		% زیربخش‌های فصل 2
+		\node[secnode, left=of c2] (s21) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:2.1]{۲-۱}}}};
+		\draw[arrow] (c2) -- (s21);
+		
+		% زیربخش‌های فصل 3
+		\node[secnode, left=of c3, yshift=0.8cm] (s31) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:3.1]{۳-۱}}}};
+		\node[secnode, left=of c3, yshift=-0.8cm] (s32) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:3.2]{۳-۲}}}};
+		\draw[arrow] (c3) -- (s31);
+		\draw[arrow] (c3) -- (s32);
+		
+		% زیربخش‌های فصل 4
+		\node[secnode, left=of c4, yshift=0.8cm] (s41) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:4.1]{۴-۱}}}};
+		\node[secnode, left=of c4, yshift=-0.8cm] (s42) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:4.2]{۴-۲}}}};
+		\draw[arrow] (c4) -- (s41);
+		\draw[arrow] (c4) -- (s42);
+		
+		% زیربخش‌های فصل 5
+		\node[secnode, left=of c5] (s51) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:5.1]{۵-۱}}}};
+		\draw[arrow] (c5) -- (s51);
+		
+		% زیربخش‌های فصل 6
+		\node[secnode, left=of c6, yshift=0.8cm] (s61) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:6.1]{۶-۱}}}};
+		\node[secnode, left=of c6, yshift=-0.8cm] (s62) {\parbox{3.5cm}{\centering \rl{\hyperref[sec:6.2]{۶-۲}}}};
+		\draw[arrow] (c6) -- (s61);
+		\draw[arrow] (c6) -- (s62);
+		
+	\end{tikzpicture}
+\end{center}
